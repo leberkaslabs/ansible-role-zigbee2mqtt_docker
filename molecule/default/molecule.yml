@@ -7,8 +7,7 @@ driver:
     name: qemu
 platforms:
   - name: instance
-    # yamllint disable-line rule:quoted-strings
-    box: "${VAGRANT_BOX:-cloud-image/debian-12}"
+    box: ${VAGRANT_BOX:-cloud-image/debian-12}
     memory: 2048
     cpus: 1
 provisioner:
