@@ -3,7 +3,7 @@ zigbee2mqtt_docker_path: /opt/zigbee2mqtt
 zigbee2mqtt_docker_owner: root
 zigbee2mqtt_docker_group: root
 
-zigbee2mqtt_docker_image: ghcr.io/koenkk/zigbee2mqtt:2.14.4
+zigbee2mqtt_docker_image: ghcr.io/koenkk/zigbee2mqtt:latest
 
 zigbee2mqtt_docker_mqtt_base_topic: zigbee2mqtt
 zigbee2mqtt_docker_mqtt_username: ""
