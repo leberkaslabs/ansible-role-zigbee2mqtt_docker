@@ -1,0 +1,86 @@
+---
+argument_specs:
+  main:
+    author: Niclas Spreng
+    description: Setup Zigbee2MQTT with Docker Compose.
+    short_description: zigbee2mqtt_docker
+    options:
+      zigbee2mqtt_docker_image:
+        description: Zigbee2MQTT container image.
+        type: str
+      zigbee2mqtt_docker_path:
+        description: Directory path for Zigbee2MQTT deployment.
+        type: path
+      zigbee2mqtt_docker_owner:
+        description: Owner of the Compose files.
+        type: str
+      zigbee2mqtt_docker_group:
+        description: Group of the Compose files.
+        type: str
+      zigbee2mqtt_docker_mqtt_server:
+        description: MQTT server URL.
+        required: true
+        type: str
+      zigbee2mqtt_docker_mqtt_base_topic:
+        description: Base topic for Zigbee2MQTT MQTT messages.
+        type: str
+      zigbee2mqtt_docker_mqtt_username:
+        description: MQTT auth username.
+        type: str
+      zigbee2mqtt_docker_mqtt_password:
+        description: MQTT auth password.
+        no_log: true
+        type: str
+      zigbee2mqtt_docker_serial_port:
+        description: Port of the Zigbee adapter.
+        required: true
+        type: str
+      zigbee2mqtt_docker_serial_adapter:
+        description: Adapter type.
+        type: str
+      zigbee2mqtt_docker_serial_baudrate:
+        description: Baud rate of the serial adapter.
+        type: int
+      zigbee2mqtt_docker_serial_disable_led:
+        description: Disable the LED of the adapter, if supported.
+        type: bool
+      zigbee2mqtt_docker_network_key:
+        description: Zigbee network key.
+        elements: int
+        no_log: true
+        required: true
+        type: list
+      zigbee2mqtt_docker_pan_id:
+        description: Zigbee PAN ID.
+        required: true
+        type: int
+      zigbee2mqtt_docker_ext_pan_id:
+        description: Zigbee extended PAN ID.
+        elements: int
+        required: true
+        type: list
+      zigbee2mqtt_docker_channel:
+        description: Zigbee channel.
+        type: int
+      zigbee2mqtt_docker_transmit_power:
+        description: Transmit power of the adapter in dBm.
+        type: int
+      zigbee2mqtt_docker_frontend_enabled:
+        description: Enable the web frontend.
+        type: bool
+      zigbee2mqtt_docker_frontend_host:
+        description: Host address the web frontend is published on.
+        type: str
+      zigbee2mqtt_docker_frontend_port:
+        description: Host port the web frontend is published on.
+        type: int
+      zigbee2mqtt_docker_frontend_auth_token:
+        description: Password of the web frontend.
+        no_log: true
+        type: str
+      zigbee2mqtt_docker_homeassistant_enabled:
+        description: Publish devices to Home Assistant via MQTT discovery.
+        type: bool
+      zigbee2mqtt_docker_availability_enabled:
+        description: Report devices as offline when they stop responding.
+        type: bool

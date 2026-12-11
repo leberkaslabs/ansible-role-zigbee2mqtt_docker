@@ -1,0 +1,38 @@
+{{ ansible_managed | ansible.builtin.comment }}
+---
+version: 5
+mqtt:
+  server: {{ zigbee2mqtt_docker_mqtt_server }}
+  base_topic: {{ zigbee2mqtt_docker_mqtt_base_topic }}
+  {% if zigbee2mqtt_docker_mqtt_username | length and zigbee2mqtt_docker_mqtt_password | length %}
+  user: '!secret.yaml mqtt_user'
+  password: '!secret.yaml mqtt_password'
+  {% endif %}
+serial:
+  port: {{ zigbee2mqtt_docker_serial_port }}
+  {% if zigbee2mqtt_docker_serial_adapter | length %}
+  adapter: {{ zigbee2mqtt_docker_serial_adapter }}
+  {% endif %}
+  baudrate: {{ zigbee2mqtt_docker_serial_baudrate }}
+  disable_led: {{ zigbee2mqtt_docker_serial_disable_led | ansible.builtin.bool | lower }}
+advanced:
+  network_key: '!secret.yaml network_key'
+  pan_id: {{ zigbee2mqtt_docker_pan_id }}
+  ext_pan_id: {{ zigbee2mqtt_docker_ext_pan_id }}
+  channel: {{ zigbee2mqtt_docker_channel }}
+  {% if zigbee2mqtt_docker_transmit_power != 0 %}
+  transmit_power: {{ zigbee2mqtt_docker_transmit_power }}
+  {% endif %}
+frontend:
+  enabled: {{ zigbee2mqtt_docker_frontend_enabled | ansible.builtin.bool | lower }}
+  {% if zigbee2mqtt_docker_frontend_auth_token | length %}
+  auth_token: '!secret.yaml frontend_auth_token'
+  {% endif %}
+homeassistant:
+  enabled: {{ zigbee2mqtt_docker_homeassistant_enabled | ansible.builtin.bool | lower }}
+availability:
+  enabled: {{ zigbee2mqtt_docker_availability_enabled | ansible.builtin.bool | lower }}
+# Zigbee2MQTT writes device and group settings into these files.
+# They are not managed by Ansible, so the settings survive the next run.
+devices: devices.yaml
+groups: groups.yaml

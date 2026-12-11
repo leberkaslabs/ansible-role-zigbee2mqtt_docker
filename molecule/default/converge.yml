@@ -1,0 +1,27 @@
+---
+- name: Converge
+  hosts: all
+  gather_facts: true
+
+  pre_tasks:
+    - name: Update cache (Debian)
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 600
+      changed_when: false
+      when: ansible_facts.os_family == "Debian"
+
+  roles:
+    - role: leberkaslabs.zigbee2mqtt_docker
+      vars:
+        zigbee2mqtt_docker_mqtt_server: mqtt://mqtt.example.com:1883
+        zigbee2mqtt_docker_mqtt_username: zigbee2mqtt
+        zigbee2mqtt_docker_mqtt_password: example-"password"\with#special:chars
+        zigbee2mqtt_docker_serial_port: tcp://192.0.2.10:6638
+        zigbee2mqtt_docker_serial_adapter: ember
+        zigbee2mqtt_docker_network_key: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        zigbee2mqtt_docker_pan_id: 4242
+        zigbee2mqtt_docker_ext_pan_id: [1, 2, 3, 4, 5, 6, 7, 8]
+        zigbee2mqtt_docker_channel: 15
+        zigbee2mqtt_docker_transmit_power: 20
+        zigbee2mqtt_docker_frontend_auth_token: example-token

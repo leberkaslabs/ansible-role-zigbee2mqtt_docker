@@ -1,0 +1,28 @@
+---
+# defaults file for zigbee2mqtt_docker
+zigbee2mqtt_docker_image: ghcr.io/koenkk/zigbee2mqtt:2.14.4
+zigbee2mqtt_docker_path: /opt/zigbee2mqtt
+zigbee2mqtt_docker_owner: root
+zigbee2mqtt_docker_group: root
+
+zigbee2mqtt_docker_mqtt_base_topic: zigbee2mqtt
+zigbee2mqtt_docker_mqtt_username: ""
+zigbee2mqtt_docker_mqtt_password: ""
+
+zigbee2mqtt_docker_serial_adapter: ""
+zigbee2mqtt_docker_serial_baudrate: 115200
+zigbee2mqtt_docker_serial_disable_led: false
+
+# Changing the channel requires pairing all devices again.
+zigbee2mqtt_docker_channel: 11
+
+# Transmit power in dBm, 0 keeps the adapter default
+zigbee2mqtt_docker_transmit_power: 0
+
+zigbee2mqtt_docker_frontend_enabled: true
+zigbee2mqtt_docker_frontend_host: 0.0.0.0
+zigbee2mqtt_docker_frontend_port: 8080
+zigbee2mqtt_docker_frontend_auth_token: ""
+
+zigbee2mqtt_docker_homeassistant_enabled: true
+zigbee2mqtt_docker_availability_enabled: true

@@ -1,0 +1,58 @@
+---
+- name: Create zigbee2mqtt directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    owner: "{{ zigbee2mqtt_docker_owner }}"
+    group: "{{ zigbee2mqtt_docker_group }}"
+    mode: "0755"
+    state: directory
+  loop:
+    - "{{ zigbee2mqtt_docker_path }}"
+    - "{{ zigbee2mqtt_docker_path }}/data"
+
+- name: Configure zigbee2mqtt
+  ansible.builtin.template:
+    src: configuration.yaml.j2
+    dest: "{{ zigbee2mqtt_docker_path }}/data/configuration.yaml"
+    owner: "{{ zigbee2mqtt_docker_owner }}"
+    group: "{{ zigbee2mqtt_docker_group }}"
+    mode: "0644"
+    lstrip_blocks: true
+  notify: restart zigbee2mqtt
+
+- name: Configure zigbee2mqtt secrets
+  ansible.builtin.template:
+    src: secret.yaml.j2
+    dest: "{{ zigbee2mqtt_docker_path }}/data/secret.yaml"
+    owner: "{{ zigbee2mqtt_docker_owner }}"
+    group: "{{ zigbee2mqtt_docker_group }}"
+    mode: "0600"
+    lstrip_blocks: true
+  no_log: true
+  notify: restart zigbee2mqtt
+
+- name: Configure zigbee2mqtt compose project
+  ansible.builtin.template:
+    src: compose.yaml.j2
+    dest: "{{ zigbee2mqtt_docker_path }}/compose.yaml"
+    owner: "{{ zigbee2mqtt_docker_owner }}"
+    group: "{{ zigbee2mqtt_docker_group }}"
+    mode: "0644"
+    lstrip_blocks: true
+    validate: docker compose --file %s config --quiet
+  notify: restart zigbee2mqtt
+
+- name: Start zigbee2mqtt compose project
+  ansible.builtin.command:
+    argv:
+      - docker
+      - compose
+      - --ansi=never
+      - --progress=plain
+      - up
+      - --detach
+      - --no-recreate
+    chdir: "{{ zigbee2mqtt_docker_path }}"
+  changed_when: _zigbee2mqtt_docker_up.stderr is ansible.builtin.search('Started')
+  register: _zigbee2mqtt_docker_up
+

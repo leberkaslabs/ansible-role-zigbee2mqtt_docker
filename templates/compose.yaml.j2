@@ -1,0 +1,19 @@
+{{ ansible_managed | ansible.builtin.comment }}
+---
+services:
+  zigbee2mqtt:
+    image: {{ zigbee2mqtt_docker_image }}
+    container_name: zigbee2mqtt
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "10"
+    {% if zigbee2mqtt_docker_frontend_enabled | ansible.builtin.bool %}
+    ports:
+      - "{{ zigbee2mqtt_docker_frontend_host }}:{{ zigbee2mqtt_docker_frontend_port }}:8080"
+    {% endif %}
+    volumes:
+      - {{ zigbee2mqtt_docker_path }}/data:/app/data:rw
+      - /run/udev:/run/udev:ro

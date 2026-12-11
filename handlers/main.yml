@@ -1,0 +1,15 @@
+---
+- name: Restart zigbee2mqtt compose project
+  ansible.builtin.command:
+    argv:
+      - docker
+      - compose
+      - --ansi=never
+      - --progress=plain
+      - up
+      - --detach
+      - --force-recreate
+      - --remove-orphans
+    chdir: "{{ zigbee2mqtt_docker_path }}"
+  changed_when: true
+  listen: restart zigbee2mqtt
